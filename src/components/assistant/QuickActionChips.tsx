@@ -9,15 +9,9 @@ const ACTION_KEYS = [
   "staleIdeas",
 ] as const;
 
-type ActionKey = (typeof ACTION_KEYS)[number];
-
-const PROMPTS: Record<ActionKey, string> = {
-  priorities: "Suggest priorities for this week based on my projects and overdue tasks.",
-  sleeping: "Summarize my stalled projects and suggest one small next step for each.",
-  lastWeek: "What did I work on in the last 7 days?",
-  staleIdeas: "Show me stale ideas (older than 30 days) and tell me which look most promising.",
-};
-
+// El texto que se manda va en el idioma del usuario
+// (`assistant.quickActionPrompts`): antes viajaba en inglés y era lo que se
+// veía en el chat aunque el botón estuviera en español. Espejo en móvil.
 export function QuickActionChips({
   onPick,
   disabled,
@@ -26,13 +20,14 @@ export function QuickActionChips({
   disabled?: boolean;
 }) {
   const t = useTranslations("assistant.quickActions");
+  const prompt = useTranslations("assistant.quickActionPrompts");
   return (
     <div className="flex flex-wrap gap-1.5 px-4 pb-2">
       {ACTION_KEYS.map((k) => (
         <button
           key={k}
           type="button"
-          onClick={() => onPick(PROMPTS[k])}
+          onClick={() => onPick(prompt(k))}
           disabled={disabled}
           className="text-[11px] px-2 py-1 rounded-full border border-border text-text-muted hover:text-text hover:border-text-muted hover:bg-surface transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >

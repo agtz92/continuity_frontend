@@ -67,6 +67,12 @@
       "lastWeek": "¿En qué trabajé la semana pasada?",
       "staleIdeas": "Mostrar ideas estancadas"
     },
+    "quickActionPrompts": {
+      "priorities": "Sugiéreme prioridades para esta semana según mis proyectos y tareas vencidas.",
+      "sleeping": "Resume mis proyectos estancados y sugiere un siguiente paso pequeño para cada uno.",
+      "lastWeek": "¿En qué trabajé en los últimos 7 días?",
+      "staleIdeas": "Muéstrame las ideas estancadas (de más de 30 días) y dime cuáles se ven más prometedoras."
+    },
     "usage": {
       "usedOf": "{used} / {cap} mensajes hoy",
       "uncapped": "Sin límite",

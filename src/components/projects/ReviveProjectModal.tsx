@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { CalendarClock, HeartPulse, Lightbulb, RefreshCw, Zap } from "lucide-react";
 import { Modal } from "../ui/Modal";
 import type { Project } from "@/lib/types";
+import { saysWouldRestart } from "@/lib/wouldRestart";
 
 /**
  * Revive a killed project back to Active or Idea. No closure notes needed; the
@@ -100,7 +101,7 @@ export function ReviveProjectModal({
           <span>{t("intro")}</span>
         </p>
 
-        {project.killedWouldRestart ? (
+        {saysWouldRestart(project.killedWouldRestart) ? (
           <div className="rounded-lg border border-border bg-line-08 p-3">
             <div className="text-xs uppercase tracking-wider text-text-muted mb-1 flex items-center gap-1">
               <RefreshCw size={11} /> {t("wouldRestartLabel")}

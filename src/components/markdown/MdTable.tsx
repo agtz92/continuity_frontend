@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { emptyColumns, type TableBlock } from "./parse";
 import { Meta } from "@/components/ui/Meta";
-import { renderInline } from "./inline";
+import { plainInline, renderInline } from "./inline";
 
 /** Más de esto y la tabla deja de leerse de un vistazo. */
 const VISIBLE_ROWS = 5;
@@ -56,7 +56,7 @@ export function MdTable({ table }: { table: TableBlock }) {
                 className={`py-1.5 pr-2 last:pr-0 border-b border-line-14 ${alignClass(i)}`}
               >
                 <Meta variant="cintillo" tone="faint">
-                  {table.header[i]}
+                  {plainInline(table.header[i] ?? "")}
                 </Meta>
               </th>
             ))}
@@ -93,10 +93,10 @@ export function MdTable({ table }: { table: TableBlock }) {
                 >
                   {i === cols[0] ? (
                     <Meta variant="cintillo" tone="inherit">
-                      {total[i]}
+                      {plainInline(total[i] ?? "")}
                     </Meta>
                   ) : (
-                    total[i]
+                    plainInline(total[i] ?? "")
                   )}
                 </td>
               ))}

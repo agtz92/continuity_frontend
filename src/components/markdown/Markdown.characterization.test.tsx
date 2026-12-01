@@ -95,3 +95,37 @@ describe("Markdown · variant note (caracterización)", () => {
     expect(() => html("")).not.toThrow();
   });
 });
+
+describe("Markdown · enlaces de entidades de Loop", () => {
+  it("un enlace dentro de negrita no deja el uuid crudo", () => {
+    const out = html("**[Q4 Financial Report](project:4317ecfd-6391)** (high)");
+    expect(out).toContain("<strong>Q4 Financial Report</strong>");
+    expect(out).not.toContain("project:");
+    expect(out).not.toContain("**");
+  });
+
+  it("tolera un espacio entre ] y ( en los esquemas internos", () => {
+    const out = html("Haz [Grabar episodio 3] (task:2815355f-f9ae) hoy");
+    expect(out).toContain("Grabar episodio 3");
+    expect(out).not.toContain("task:");
+    expect(out).not.toContain("[");
+  });
+
+  it("pero un enlace normal con espacio sigue sin ser enlace", () => {
+    expect(html("[texto] (https://ejemplo.com)")).not.toContain("href=");
+  });
+
+  it("las cabeceras y celdas de tabla salen sin asteriscos ni uuids", () => {
+    const out = html(
+      "| **Cuándo** | Tarea |\n|---|---|\n| **HOY** | [Grabar](task:28153) |\n\nfin"
+    );
+    expect(out).toContain("Cuándo");
+    expect(out).toContain("HOY");
+    expect(out).not.toContain("**");
+    expect(out).not.toContain("task:");
+  });
+
+  it("un enlace dentro de cursiva tampoco deja el uuid", () => {
+    expect(html("_[Idea](note:9f2a)_")).toContain("<em>Idea</em>");
+  });
+});

@@ -10,6 +10,7 @@ import { ReviveProjectModal } from "./ReviveProjectModal";
 import { GraveTable } from "./GraveTable";
 import { Meta } from "@/components/ui/Meta";
 import { averageLifespan, dominantCause } from "@/lib/graveyard";
+import { saysWouldRestart } from "@/lib/wouldRestart";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 /**
@@ -58,7 +59,7 @@ export function GraveyardView({
   );
 
   const wouldRestartCount = killed.filter((p) =>
-    (p.killedWouldRestart ?? "").trim()
+    saysWouldRestart(p.killedWouldRestart)
   ).length;
 
   const [reviving, setReviving] = useState<Project | null>(null);

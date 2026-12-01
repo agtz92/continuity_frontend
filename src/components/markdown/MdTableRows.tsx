@@ -1,6 +1,7 @@
 "use client";
 
 import { emptyColumns, type TableBlock } from "./parse";
+import { plainInline } from "./inline";
 import { Meta } from "@/components/ui/Meta";
 
 /**
@@ -35,13 +36,13 @@ export function MdTableRows({ table }: { table: TableBlock }) {
         <div key={r} className="flex items-baseline gap-3 py-2.5">
           <span className="flex-1 min-w-0">
             <span className="block text-[13px] font-semibold text-text truncate">
-              {row[titleCol]}
+              {plainInline(row[titleCol] ?? "")}
             </span>
             {metaCols.length > 0 && (
               <span className="flex flex-wrap gap-x-2 mt-0.5">
                 {metaCols.map((i) => (
                   <Meta key={i} tone="faint">
-                    {table.header[i]}: {row[i]}
+                    {plainInline(table.header[i] ?? "")}: {plainInline(row[i] ?? "")}
                   </Meta>
                 ))}
               </span>
@@ -49,7 +50,7 @@ export function MdTableRows({ table }: { table: TableBlock }) {
           </span>
           {numericCol !== titleCol && (
             <span className="shrink-0 font-display-app text-[17px] text-text tabular-nums">
-              {row[numericCol]}
+              {plainInline(row[numericCol] ?? "")}
             </span>
           )}
         </div>
