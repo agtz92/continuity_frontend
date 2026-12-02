@@ -83,7 +83,7 @@
     "subtitleFor": {
       "none": "Disponible en planes superiores",
       "canned": "Consultas sobre tus datos",
-      "llm": "Beta de Claude · lee y edita"
+      "llm": "Claude · lee y edita"
     },
     "locked": {
       "title": "Loop todavía no está en tu plan",
