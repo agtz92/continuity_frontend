@@ -9,15 +9,26 @@ import MarketingFooter from "@/components/landing/MarketingFooter";
  * Shared legal page (privacy + terms + support), static per locale.
  *   en: /privacy, /terms, /support   ·   es: /es/privacy, /es/terms, /es/support
  * /support is the App Store "Support URL"; it adds a mailto CTA under the intro.
+ *   + /delete-account (es: /es/delete-account): the public account-deletion URL
+ *   Google Play requires. Must stay reachable without signing in; same mailto CTA.
  */
 
-export type LegalKind = "privacy" | "terms" | "support";
+export type LegalKind = "privacy" | "terms" | "support" | "deleteAccount";
+
+const PATHS: Record<LegalKind, string> = {
+  privacy: "/privacy",
+  terms: "/terms",
+  support: "/support",
+  deleteAccount: "/delete-account",
+};
+
+const HAS_CONTACT_CTA: ReadonlySet<LegalKind> = new Set(["support", "deleteAccount"]);
 
 type LegalSection = { heading: string; body: string[] };
 
 export function legalMetadata(locale: Locale, kind: LegalKind): Metadata {
   const t = getStaticTranslator(locale, `landing.${kind}`);
-  const path = `/${kind}`;
+  const path = PATHS[kind];
   return {
     title: t("title"),
     description: t("intro"),
@@ -62,7 +73,7 @@ export default function LegalPage({
             <p className="mt-6 text-base sm:text-lg text-ls-text-secondary leading-relaxed">
               {t("intro")}
             </p>
-            {kind === "support" && (
+            {HAS_CONTACT_CTA.has(kind) && (
               <a
                 href={`mailto:${t("email")}`}
                 className="mt-8 inline-flex items-center rounded-full bg-ls-ochre px-6 py-3 text-sm font-medium text-ls-navy hover:opacity-90 transition-opacity"

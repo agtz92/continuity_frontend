@@ -54,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/support`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/delete-account`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/welcome`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     // Spanish marketing (/es prefix; resources keep /recursos)
     { url: `${base}/es`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
@@ -63,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/es/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/es/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/es/support`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/es/delete-account`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/es/welcome`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     // Auth (shared, English-only)
     { url: `${base}/login`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

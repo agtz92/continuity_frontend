@@ -2486,6 +2486,47 @@
         }
       ]
     },
+    "deleteAccount": {
+      "title": "Eliminar tu cuenta",
+      "lastUpdated": "Última actualización: 2 de diciembre de 2026",
+      "intro": "Cómo eliminar tu cuenta de continuu.it y sus datos, desde la app de iOS o Android, la web o por correo. La eliminación es permanente y no se puede deshacer.",
+      "email": "hello@continuu.it",
+      "contactCta": "Pedir la eliminación por correo",
+      "sections": [
+        {
+          "heading": "Desde la app (iOS o Android)",
+          "body": [
+            "Abre continuu.it, ve a Más → Perfil y toca Eliminar mi cuenta. Confirma dos veces. Tu cuenta y tus datos se borran en ese momento y se cierra tu sesión."
+          ]
+        },
+        {
+          "heading": "Desde la web",
+          "body": [
+            "Inicia sesión en continuu.it, abre Ajustes → Perfil y elige Eliminar mi cuenta. Confirma dos veces y la eliminación ocurre de inmediato."
+          ]
+        },
+        {
+          "heading": "Por correo",
+          "body": [
+            "Si ya no tienes la app o no puedes iniciar sesión, escribe a hello@continuu.it desde el correo con el que entras y pídenos eliminar tu cuenta. Confirmamos que eres tú y la eliminamos en un plazo de 7 días."
+          ]
+        },
+        {
+          "heading": "Qué borramos",
+          "body": [
+            "Tus proyectos, tareas, ideas, rutinas, notas y Quick Notes; tus conversaciones con el asistente; tu perfil, configuración, integraciones y tokens de notificaciones; y tu cuenta de acceso.",
+            "Antes de eliminarla puedes descargar todos tus datos en un archivo JSON desde Perfil → Tus datos."
+          ]
+        },
+        {
+          "heading": "Qué conservamos",
+          "body": [
+            "Solo lo que nos obliguen la ley o nuestras obligaciones de facturación, como los registros de pagos, sin nada que te identifique, y estadísticas agregadas que no te identifican. Los registros y copias de seguridad de nuestros proveedores se eliminan según sus propios ciclos de retención. Más detalle en nuestra política de privacidad, en continuu.it/es/privacy.",
+            "Eliminar tu cuenta no cancela una suscripción comprada en el App Store o Google Play. Cancélala ahí primero para que no se te vuelva a cobrar."
+          ]
+        }
+      ]
+    },
     "support": {
       "title": "Soporte",
       "lastUpdated": "Última actualización: 10 de noviembre de 2026",
@@ -2509,7 +2550,7 @@
         {
           "heading": "Tu cuenta y tus datos",
           "body": [
-            "Puedes eliminar tu cuenta y todos sus datos desde la app (Más › Perfil) o desde la web (Ajustes › Perfil). La eliminación es permanente.",
+            "Puedes eliminar tu cuenta y todos sus datos desde la app (Más › Perfil) o desde la web (Ajustes › Perfil). La eliminación es permanente. Todas las opciones, incluida la de por correo, están en continuu.it/es/delete-account.",
             "Nuestra política de privacidad en continuu.it/es/privacy explica qué datos recopilamos y cómo ejercer tus derechos."
           ]
         }

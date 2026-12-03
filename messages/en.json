@@ -2486,6 +2486,47 @@
         }
       ]
     },
+    "deleteAccount": {
+      "title": "Delete your account",
+      "lastUpdated": "Last updated: December 2, 2026",
+      "intro": "How to delete your continuu.it account and its data, from the iOS or Android app, the web, or by email. Deletion is permanent and cannot be undone.",
+      "email": "hello@continuu.it",
+      "contactCta": "Request deletion by email",
+      "sections": [
+        {
+          "heading": "From the app (iOS or Android)",
+          "body": [
+            "Open continuu.it, go to More → Profile and tap Delete my account. Confirm twice. Your account and data are erased right away and you are signed out."
+          ]
+        },
+        {
+          "heading": "From the web",
+          "body": [
+            "Sign in at continuu.it, open Settings → Profile and choose Delete my account. Confirm twice and the deletion happens immediately."
+          ]
+        },
+        {
+          "heading": "By email",
+          "body": [
+            "If you no longer have the app or can't sign in, write to hello@continuu.it from the email address you sign in with and ask us to delete your account. We confirm it's you and delete it within 7 days."
+          ]
+        },
+        {
+          "heading": "What we delete",
+          "body": [
+            "Your projects, tasks, ideas, routines, notes and Quick Notes; your conversations with the assistant; your profile, settings, integrations and notification tokens; and your login account.",
+            "Before deleting, you can download all your data as a JSON file from Profile → Your data."
+          ]
+        },
+        {
+          "heading": "What we keep",
+          "body": [
+            "Only what the law or our billing obligations require, such as payment records, stripped of anything that points back to you, plus aggregated statistics that don't identify you. Our providers' logs and backups are deleted on their own retention cycles. Details in our privacy policy at continuu.it/privacy.",
+            "Deleting your account does not cancel a subscription bought in the App Store or Google Play. Cancel it there first so you aren't charged again."
+          ]
+        }
+      ]
+    },
     "support": {
       "title": "Support",
       "lastUpdated": "Last updated: November 10, 2026",
@@ -2509,7 +2550,7 @@
         {
           "heading": "Your account and data",
           "body": [
-            "You can delete your account and all its data from the app (More › Profile) or the web (Settings › Profile). Deletion is permanent.",
+            "You can delete your account and all its data from the app (More › Profile) or the web (Settings › Profile). Deletion is permanent. All the options, including by email, are at continuu.it/delete-account.",
             "Our privacy policy at continuu.it/privacy explains what we collect and how to exercise your rights."
           ]
         }
