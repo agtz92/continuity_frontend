@@ -8,7 +8,7 @@
  * credential prompt. The raw key comes back only from `createMcpToken` and
  * lives in component state until the user dismisses it. Backend:
  * `core/services/mcp_tokens.py`. Keys read by default; Studio/Admin can mint
- * a short-lived "write" key that creates and edits but never deletes nor
+ * a "write" key that creates and edits but never deletes nor
  * kills/archives (the server enforces all of it, including the plan).
  */
 
@@ -27,8 +27,7 @@ import {
 import { toast } from "@/lib/toast";
 
 const CONNECTOR_URL = `${assistantBaseUrl}/mcp/`;
-const READ_EXPIRY_OPTIONS = [30, 90, 365] as const;
-const WRITE_EXPIRY_OPTIONS = [7, 30] as const;
+const EXPIRY_OPTIONS = [30, 90, 365] as const;
 const WRITE_PLANS = new Set(["studio", "admin"]);
 type Access = "read" | "write";
 
@@ -66,12 +65,7 @@ export default function MusePluginPage() {
       alive = false;
     };
   }, []);
-  const expiryOptions =
-    access === "write" ? WRITE_EXPIRY_OPTIONS : READ_EXPIRY_OPTIONS;
-  const changeAccess = (next: Access) => {
-    setAccess(next);
-    setExpiry(next === "write" ? 30 : 90);
-  };
+  const changeAccess = (next: Access) => setAccess(next);
 
   const [createKey, { loading: creating }] = useMutation<{
     createMcpToken: { token: string; key: McpToken };
@@ -241,7 +235,7 @@ export default function MusePluginPage() {
                 onChange={(e) => setExpiry(Number(e.target.value))}
                 className="bg-surface border border-border rounded-lg px-3 py-2 text-sm text-text"
               >
-                {expiryOptions.map((d) => (
+                {EXPIRY_OPTIONS.map((d) => (
                   <option key={d} value={d}>
                     {t("expiryDays", { days: d })}
                   </option>

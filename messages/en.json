@@ -706,7 +706,7 @@
         "accessLabel": "Access",
         "accessRead": "Read-only",
         "accessWrite": "Read and change",
-        "accessWriteNote": "Muse will be able to create and edit projects, tasks, ideas, routines, and notes. It can't delete anything or kill or archive projects. Expires in 7 or 30 days.",
+        "accessWriteNote": "Muse will be able to create and edit projects, tasks, ideas, routines, and notes. It can't delete anything or kill or archive projects.",
         "scopeRead": "Read-only",
         "scopeWrite": "Read and change",
         "promptWrite": "Create a custom connector named Continuity for the MCP server at {url}. It uses Streamable HTTP and API key authentication sent as \"Authorization: Bearer YOUR_KEY\". It can read and make changes, but not delete."

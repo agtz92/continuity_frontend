@@ -706,7 +706,7 @@
         "accessLabel": "Acceso",
         "accessRead": "Solo lectura",
         "accessWrite": "Lectura y cambios",
-        "accessWriteNote": "Muse podrá crear y editar proyectos, tareas, ideas, rutinas y notas. No puede borrar nada ni matar o archivar proyectos. Caduca en 7 o 30 días.",
+        "accessWriteNote": "Muse podrá crear y editar proyectos, tareas, ideas, rutinas y notas. No puede borrar nada ni matar o archivar proyectos.",
         "scopeRead": "Solo lectura",
         "scopeWrite": "Lectura y cambios",
         "promptWrite": "Crea un conector custom llamado Continuity para el servidor MCP en {url}. Usa Streamable HTTP y autenticación con API key enviada como \"Authorization: Bearer TU_CLAVE\". Puede leer y hacer cambios, pero no borrar."
