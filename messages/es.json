@@ -2295,7 +2295,7 @@
     },
     "privacy": {
       "title": "Política de privacidad",
-      "lastUpdated": "Última actualización: 29 de octubre de 2026",
+      "lastUpdated": "Última actualización: 5 de diciembre de 2026",
       "intro": "Esta política explica qué datos recopila continuu.it cuando usas nuestro sitio web, la aplicación web, las apps para iOS y Android y el conector para clientes de IA; para qué los usamos; con quién los compartimos, y qué control tienes sobre ellos.",
       "sections": [
         {
@@ -2348,7 +2348,9 @@
           "heading": "Conexión con clientes de IA (conector)",
           "body": [
             "Puedes conectar continuu.it a un cliente de IA, como Claude, mediante nuestro conector. Al autorizarlo, ese cliente puede leer tus datos (y, en los planes que lo permiten, crearlos o editarlos) en tu nombre. Lo que el cliente haga con los datos que recibe se rige por la política de privacidad de ese servicio.",
-            "Guardamos el nombre del cliente, la fecha de la conexión y sus tokens de acceso en forma cifrada (hash). Puedes ver y revocar tus conexiones en cualquier momento desde Configuración → Plugins."
+            "Claves de API: para clientes que no usan la autorización anterior, como los conectores personalizados de Meta Muse, puedes crear una clave personal en Configuración → Plugins. Por defecto la clave solo lee tus datos. En el plan Studio puedes crear una que también cree y edite contenido; ninguna clave puede borrar datos ni terminar o archivar proyectos. Cada clave caduca en el plazo que elijas y puedes revocarla en cualquier momento.",
+            "Si usas una clave con Meta Muse, el contenido que Muse lea con ella llega a Meta y se rige por la política de privacidad de Meta, que puede usarlo para mejorar sus modelos salvo que lo desactives en Muse. Solo se comparte lo que Muse consulte con la clave que tú le diste; nosotros no enviamos nada a Meta por nuestra cuenta.",
+            "Guardamos el nombre del cliente o de la clave, la fecha de creación o conexión, la fecha de último uso y los tokens de acceso o claves en forma cifrada (hash): una clave solo se muestra una vez, al crearla. Puedes ver y revocar tus conexiones y claves en cualquier momento desde Configuración → Plugins."
           ]
         },
         {
@@ -2375,7 +2377,7 @@
         {
           "heading": "Con quién compartimos datos",
           "body": [
-            "Trabajamos con proveedores que tratan datos por nuestra cuenta y solo para su función: Supabase (base de datos, autenticación, almacenamiento de archivos y actualizaciones en tiempo real), Render (servidores del backend), Vercel (alojamiento del sitio web), Anthropic (IA), RevenueCat y su procesador de tarjetas, Apple y Google (pagos), Resend (correo), Expo (notificaciones push y actualizaciones de la app) y Google (inicio de sesión, Analytics y las integraciones que conectes).",
+            "Trabajamos con proveedores que tratan datos por nuestra cuenta y solo para su función: Supabase (base de datos, autenticación, almacenamiento de archivos y actualizaciones en tiempo real), Render (servidores del backend), Vercel (alojamiento del sitio web), Anthropic (IA), RevenueCat y su procesador de tarjetas, Apple y Google (pagos), Resend (correo), Expo (notificaciones push y actualizaciones de la app) y Google (inicio de sesión, Analytics y las integraciones que conectes). Los clientes de IA que tú conectes, como Claude o Meta Muse, no son proveedores nuestros: reciben lo que tú les autorizas (ver «Conexión con clientes de IA»).",
             "Algunas entradas del blog incluyen videos de YouTube o Vimeo; al verlos, esos servicios pueden instalar sus propias cookies.",
             "También podemos divulgar información cuando lo exija la ley, para proteger los derechos y la seguridad de nuestros usuarios o de continuu.it, o como parte de una fusión o venta del negocio, en cuyo caso esta política seguirá protegiendo tus datos.",
             "Dentro de continuu.it, solo las personas que lo necesitan para dar soporte, resolver temas de facturación o prevenir abusos pueden ver datos de cuentas, y las acciones administrativas quedan registradas en un historial de auditoría."
@@ -2400,14 +2402,14 @@
           "body": [
             "Conservamos tus datos mientras tu cuenta esté activa. El contenido que borras en la app se elimina de nuestra base de datos.",
             "Cuando eliminas tu cuenta, borramos tu contenido, tus conversaciones con el asistente, tu configuración, tus integraciones y tokens de notificaciones, y tu cuenta de acceso. Solo conservamos lo que nos obliguen la ley o nuestras obligaciones de facturación (por ejemplo, registros de pagos) y estadísticas agregadas que no te identifican.",
-            "Eliminar tu cuenta no cancela una suscripción comprada en el App Store o Google Play; debes cancelarla ahí. Los registros y copias de seguridad de nuestros proveedores se eliminan según sus propios ciclos de retención. Algunos registros operativos pierden sus datos personales en plazos fijos aunque tu cuenta siga activa: el texto de las notificaciones push a los 90 días, los detalles de entrega de correos a los 180 días, los reportes de errores que archivamos al año, el registro de autorizaciones del conector al año, y los datos completos de los avisos de pago de las tiendas a los 400 días (el registro del pago en sí se conserva)."
+            "Eliminar tu cuenta no cancela una suscripción comprada en el App Store o Google Play; debes cancelarla ahí. Los registros y copias de seguridad de nuestros proveedores se eliminan según sus propios ciclos de retención. Algunos registros operativos pierden sus datos personales en plazos fijos aunque tu cuenta siga activa: el texto de las notificaciones push a los 90 días, los detalles de entrega de correos a los 180 días, los reportes de errores que archivamos al año, el registro de autorizaciones del conector y de altas y revocaciones de claves de API al año, y los datos completos de los avisos de pago de las tiendas a los 400 días (el registro del pago en sí se conserva)."
           ]
         },
         {
           "heading": "Tus derechos y opciones",
           "body": [
             "Según dónde vivas, tienes derecho a acceder a tus datos, rectificarlos, cancelarlos (eliminarlos), oponerte a ciertos usos (derechos ARCO) y a solicitar su portabilidad o la limitación de su tratamiento.",
-            "Puedes hacer buena parte de esto desde el producto, en la web y en la app móvil: cambiar tu avatar y tu nombre (Perfil), descargar todos tus datos en un archivo JSON y borrar conversaciones con Loop (Perfil → Tus datos), eliminar tu cuenta (Perfil), activar o desactivar notificaciones, desconectar integraciones y revocar clientes de IA conectados.",
+            "Puedes hacer buena parte de esto desde el producto, en la web y en la app móvil: cambiar tu avatar y tu nombre (Perfil), descargar todos tus datos en un archivo JSON y borrar conversaciones con Loop (Perfil → Tus datos), eliminar tu cuenta (Perfil), activar o desactivar notificaciones, desconectar integraciones y revocar clientes de IA conectados y claves de API.",
             "Para cualquier otra solicitud, escríbenos a hello@continuu.it. Te responderemos en el plazo que marque la ley. También tienes derecho a presentar una queja ante la autoridad de protección de datos de tu país."
           ]
         },
