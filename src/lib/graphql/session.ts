@@ -39,4 +39,42 @@ export const REVOKE_MCP_CONNECTION = gql`
   }
 `;
 
+// Personal read-only API keys (`cty_…`) for MCP clients without OAuth (Muse).
+export const MCP_TOKENS_QUERY = gql`
+  query McpTokens {
+    mcpTokens {
+      id
+      name
+      prefix
+      scope
+      created
+      expiresAt
+      lastUsedAt
+    }
+  }
+`;
+
+export const CREATE_MCP_TOKEN = gql`
+  mutation CreateMcpToken($name: String!, $expiresInDays: Int) {
+    createMcpToken(name: $name, expiresInDays: $expiresInDays) {
+      token
+      key {
+        id
+        name
+        prefix
+        scope
+        created
+        expiresAt
+        lastUsedAt
+      }
+    }
+  }
+`;
+
+export const REVOKE_MCP_TOKEN = gql`
+  mutation RevokeMcpToken($id: ID!) {
+    revokeMcpToken(id: $id)
+  }
+`;
+
 // ===== Admin: MCP =====

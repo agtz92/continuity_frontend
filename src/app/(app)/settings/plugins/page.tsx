@@ -3,12 +3,19 @@
 import Link from "next/link";
 import { useQuery } from "@apollo/client";
 import { useTranslations } from "next-intl";
-import { ListTodo, ChevronRight, Sparkles, Calendar } from "lucide-react";
+import {
+  ListTodo,
+  ChevronRight,
+  Sparkles,
+  Calendar,
+  KeyRound,
+} from "lucide-react";
 import { SettingsShell } from "@/components/settings/SettingsShell";
 import { Meta } from "@/components/ui/Meta";
 import {
   GOOGLE_TASKS_CONNECTION_QUERY,
   MCP_CONNECTIONS_QUERY,
+  MCP_TOKENS_QUERY,
 } from "@/lib/graphql";
 
 type ConnectionData = {
@@ -22,6 +29,10 @@ type McpConnectionsData = {
   mcpConnections: { clientId: string }[];
 };
 
+type McpTokensData = {
+  mcpTokens: { id: string }[];
+};
+
 export default function PluginsSettingsPage() {
   const t = useTranslations("settings.plugins");
   const { data } = useQuery<ConnectionData>(GOOGLE_TASKS_CONNECTION_QUERY, {
@@ -33,6 +44,11 @@ export default function PluginsSettingsPage() {
     fetchPolicy: "cache-and-network",
   });
   const claudeConnected = (mcpData?.mcpConnections?.length ?? 0) > 0;
+
+  const { data: tokenData } = useQuery<McpTokensData>(MCP_TOKENS_QUERY, {
+    fetchPolicy: "cache-and-network",
+  });
+  const museConnected = (tokenData?.mcpTokens?.length ?? 0) > 0;
 
   return (
     <SettingsShell title={t("title")} description={t("description")}>
@@ -67,6 +83,16 @@ export default function PluginsSettingsPage() {
               : t("claude.statusNotConnected")
           }
           connected={claudeConnected}
+        />
+        <PluginRow
+          href="/settings/plugins/muse"
+          icon={<KeyRound size={18} />}
+          name={t("muse.name")}
+          description={t("muse.shortDescription")}
+          statusLabel={
+            museConnected ? t("muse.statusConnected") : t("muse.statusNotConnected")
+          }
+          connected={museConnected}
         />
       </section>
     </SettingsShell>
