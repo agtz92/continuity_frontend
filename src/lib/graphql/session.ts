@@ -55,8 +55,8 @@ export const MCP_TOKENS_QUERY = gql`
 `;
 
 export const CREATE_MCP_TOKEN = gql`
-  mutation CreateMcpToken($name: String!, $expiresInDays: Int) {
-    createMcpToken(name: $name, expiresInDays: $expiresInDays) {
+  mutation CreateMcpToken($name: String!, $expiresInDays: Int, $scope: String) {
+    createMcpToken(name: $name, expiresInDays: $expiresInDays, scope: $scope) {
       token
       key {
         id

@@ -1,22 +1,24 @@
 "use client";
 
 /**
- * Meta Muse: read-only API keys (`cty_…`) for Muse custom connectors.
+ * Meta Muse: personal API keys (`cty_…`) for Muse custom connectors.
  *
  * Muse custom connectors take a static Bearer key instead of the OAuth flow
  * Claude uses, so the user creates a key here and pastes it into Muse's secure
  * credential prompt. The raw key comes back only from `createMcpToken` and
  * lives in component state until the user dismisses it. Backend:
- * `core/services/mcp_tokens.py`; the key can never call a mutating tool.
+ * `core/services/mcp_tokens.py`. Keys read by default; Studio/Admin can mint
+ * a short-lived "write" key that creates and edits but never deletes nor
+ * kills/archives (the server enforces all of it, including the plan).
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery } from "@apollo/client";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, Copy, KeyRound, Lock, Trash2 } from "lucide-react";
 import { SettingsShell } from "@/components/settings/SettingsShell";
-import { assistantBaseUrl } from "@/lib/assistantApi";
+import { assistantBaseUrl, getUsage } from "@/lib/assistantApi";
 import {
   CREATE_MCP_TOKEN,
   MCP_TOKENS_QUERY,
@@ -25,7 +27,10 @@ import {
 import { toast } from "@/lib/toast";
 
 const CONNECTOR_URL = `${assistantBaseUrl}/mcp/`;
-const EXPIRY_OPTIONS = [30, 90, 365] as const;
+const READ_EXPIRY_OPTIONS = [30, 90, 365] as const;
+const WRITE_EXPIRY_OPTIONS = [7, 30] as const;
+const WRITE_PLANS = new Set(["studio", "admin"]);
+type Access = "read" | "write";
 
 type McpToken = {
   id: string;
@@ -48,7 +53,25 @@ export default function MusePluginPage() {
 
   const [name, setName] = useState("Muse");
   const [expiry, setExpiry] = useState<number>(90);
+  const [access, setAccess] = useState<Access>("read");
   const [newKey, setNewKey] = useState<string | null>(null);
+  // Only offer write keys where the server would mint them; it re-checks.
+  const [canWrite, setCanWrite] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    getUsage()
+      .then((u) => alive && setCanWrite(WRITE_PLANS.has(u.plan)))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const expiryOptions =
+    access === "write" ? WRITE_EXPIRY_OPTIONS : READ_EXPIRY_OPTIONS;
+  const changeAccess = (next: Access) => {
+    setAccess(next);
+    setExpiry(next === "write" ? 30 : 90);
+  };
 
   const [createKey, { loading: creating }] = useMutation<{
     createMcpToken: { token: string; key: McpToken };
@@ -68,7 +91,9 @@ export default function MusePluginPage() {
     onError: () => toast.error(t("revokeError")),
   });
 
-  const prompt = t("prompt", { url: CONNECTOR_URL });
+  const prompt = t(access === "write" ? "promptWrite" : "prompt", {
+    url: CONNECTOR_URL,
+  });
 
   const copy = async (value: string) => {
     try {
@@ -172,7 +197,11 @@ export default function MusePluginPage() {
               e.preventDefault();
               if (!name.trim()) return;
               createKey({
-                variables: { name: name.trim(), expiresInDays: expiry },
+                variables: {
+                  name: name.trim(),
+                  expiresInDays: expiry,
+                  scope: access,
+                },
               });
             }}
           >
@@ -188,6 +217,21 @@ export default function MusePluginPage() {
                 className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-text"
               />
             </label>
+            {canWrite && (
+              <label className="space-y-1">
+                <span className="block text-xs text-text-muted">
+                  {t("accessLabel")}
+                </span>
+                <select
+                  value={access}
+                  onChange={(e) => changeAccess(e.target.value as Access)}
+                  className="bg-surface border border-border rounded-lg px-3 py-2 text-sm text-text"
+                >
+                  <option value="read">{t("accessRead")}</option>
+                  <option value="write">{t("accessWrite")}</option>
+                </select>
+              </label>
+            )}
             <label className="space-y-1">
               <span className="block text-xs text-text-muted">
                 {t("expiryLabel")}
@@ -197,7 +241,7 @@ export default function MusePluginPage() {
                 onChange={(e) => setExpiry(Number(e.target.value))}
                 className="bg-surface border border-border rounded-lg px-3 py-2 text-sm text-text"
               >
-                {EXPIRY_OPTIONS.map((d) => (
+                {expiryOptions.map((d) => (
                   <option key={d} value={d}>
                     {t("expiryDays", { days: d })}
                   </option>
@@ -212,6 +256,11 @@ export default function MusePluginPage() {
               <KeyRound size={14} />
               {t("create")}
             </button>
+            {access === "write" && (
+              <p className="basis-full text-xs text-text-muted">
+                {t("accessWriteNote")}
+              </p>
+            )}
           </form>
         )}
 
@@ -227,6 +276,9 @@ export default function MusePluginPage() {
                 <div className="flex-1 min-w-0">
                   <div className="text-sm text-text truncate">
                     {k.name}{" "}
+                    <span className="text-xs text-text-muted">
+                      {k.scope === "write" ? t("scopeWrite") : t("scopeRead")}
+                    </span>{" "}
                     <code className="text-xs text-text-muted font-mono">
                       {k.prefix}…
                     </code>

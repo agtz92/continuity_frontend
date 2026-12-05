@@ -667,11 +667,11 @@
       },
       "muse": {
         "name": "Meta Muse",
-        "shortDescription": "Lee tus datos de Continuity desde Muse con una clave de solo lectura.",
+        "shortDescription": "Consulta tus datos de Continuity desde Muse con una clave personal.",
         "statusConnected": "Clave activa",
         "statusNotConnected": "Sin clave",
         "title": "Conectar con Meta Muse",
-        "description": "Crea una clave de solo lectura para que Muse consulte tus proyectos, tareas, ideas y notas. Con ella Muse no puede crear, editar ni borrar nada.",
+        "description": "Crea una clave para que Muse consulte tus proyectos, tareas, ideas y notas. Por defecto solo lee; con Studio puedes crear una que también haga cambios.",
         "howToTitle": "Cómo conectar",
         "step1": "Crea una clave abajo y cópiala. Solo la verás una vez.",
         "step2": "En la app de Muse, pídele que cree un conector custom para el servidor MCP de Continuity con el texto de abajo.",
@@ -682,7 +682,7 @@
         "prompt": "Crea un conector custom llamado Continuity para el servidor MCP en {url}. Usa Streamable HTTP y autenticación con API key enviada como \"Authorization: Bearer TU_CLAVE\". Es de solo lectura.",
         "copyButton": "Copiar",
         "copied": "Copiado",
-        "keysTitle": "Claves de solo lectura",
+        "keysTitle": "Claves de API",
         "keysEmpty": "No tienes claves activas.",
         "nameLabel": "Nombre",
         "namePlaceholder": "Muse",
@@ -702,7 +702,14 @@
         "revoked": "Clave revocada",
         "revokeError": "No se pudo revocar la clave",
         "privacyTitle": "Privacidad",
-        "privacyNote": "Lo que Muse lea con esta clave queda sujeto a la política de privacidad de Meta, y Meta puede usarlo para mejorar sus modelos salvo que lo desactives en Muse. La clave solo lee tus propios datos y puedes revocarla cuando quieras."
+        "privacyNote": "Lo que Muse lea con esta clave queda sujeto a la política de privacidad de Meta, y Meta puede usarlo para mejorar sus modelos salvo que lo desactives en Muse. La clave solo accede a tus propios datos y puedes revocarla cuando quieras.",
+        "accessLabel": "Acceso",
+        "accessRead": "Solo lectura",
+        "accessWrite": "Lectura y cambios",
+        "accessWriteNote": "Muse podrá crear y editar proyectos, tareas, ideas, rutinas y notas. No puede borrar nada ni matar o archivar proyectos. Caduca en 7 o 30 días.",
+        "scopeRead": "Solo lectura",
+        "scopeWrite": "Lectura y cambios",
+        "promptWrite": "Crea un conector custom llamado Continuity para el servidor MCP en {url}. Usa Streamable HTTP y autenticación con API key enviada como \"Authorization: Bearer TU_CLAVE\". Puede leer y hacer cambios, pero no borrar."
       }
     },
     "notifications": {
