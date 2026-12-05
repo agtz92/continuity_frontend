@@ -679,7 +679,7 @@
         "step4": "Ask Muse to list the tools and check your dashboard to confirm it works.",
         "urlLabel": "MCP server URL",
         "promptLabel": "Prompt for Muse",
-        "prompt": "Create a custom connector named Continuity for the MCP server at {url}. It uses Streamable HTTP and API key authentication sent as \"Authorization: Bearer <key>\". It's read-only.",
+        "prompt": "Create a custom connector named Continuity for the MCP server at {url}. It uses Streamable HTTP and API key authentication sent as \"Authorization: Bearer YOUR_KEY\". It's read-only.",
         "copyButton": "Copy",
         "copied": "Copied",
         "keysTitle": "Read-only keys",

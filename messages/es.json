@@ -679,7 +679,7 @@
         "step4": "Pídele a Muse que liste las tools y revise tu tablero para confirmar que funciona.",
         "urlLabel": "URL del servidor MCP",
         "promptLabel": "Texto para Muse",
-        "prompt": "Crea un conector custom llamado Continuity para el servidor MCP en {url}. Usa Streamable HTTP y autenticación con API key enviada como \"Authorization: Bearer <clave>\". Es de solo lectura.",
+        "prompt": "Crea un conector custom llamado Continuity para el servidor MCP en {url}. Usa Streamable HTTP y autenticación con API key enviada como \"Authorization: Bearer TU_CLAVE\". Es de solo lectura.",
         "copyButton": "Copiar",
         "copied": "Copiado",
         "keysTitle": "Claves de solo lectura",
